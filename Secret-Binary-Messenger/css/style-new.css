@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap');
+ 
+:root {
+  --bg: #090909;
+  --bg-panel: #0d0d0d;
+  --bg-input: #111111;
+  --bg-msg: #131313;
+  --green: #00ff88;
+  --green-dim: #1a5c3a;
+  --green-mid: #00a855;
+  --border: #1a1a1a;
+  --border-accent: #1e3d2a;
+  --text-main: #00ff88;
+  --text-muted: #2a5a3a;
+  --text-dim: #1a3a28;
+}
+ 
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+ 
+body {
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px;
+  font-family: 'Share Tech Mono', monospace;
+  color: var(--text-main);
+}
+ 
+h1 {
+  font-family: 'VT323', monospace;
+  font-size: 42px;
+  color: var(--green);
+  letter-spacing: 6px;
+  text-align: center;
+  margin-bottom: 6px;
+  text-shadow: 0 0 20px rgba(0, 255, 136, 0.15);
+}
+ 
+h1::before {
+  content: '> ';
+  color: var(--green-dim);
+}
+ 
+h1::after {
+  content: ' _';
+  animation: blink 1s step-end infinite;
+  color: var(--green-dim);
+}
+ 
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+ 
+.subtitle {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 3px;
+  margin-bottom: 28px;
+}
+ 
+/* MESSENGER GRID */
+.messenger {
+  width: 100%;
+  max-width: 900px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 0.5px solid var(--border-accent);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--bg-panel);
+  position: relative;
+}
+ 
+/* SCANLINE EFFECT */
+.messenger::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+}
+ 
+/* COLUMNS */
+.user-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+ 
+.user-col:last-child {
+  border-left: 1px solid var(--border);
+}
+ 
+/* HISTORY */
+.history1,
+.history2 {
+  padding: 16px 16px 4px;
+  flex: 1;
+}
+ 
+h3 {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+ 
+h3::before {
+  content: '// ';
+  color: var(--text-dim);
+}
+ 
+/* INBOX */
+#history-inbox1,
+#history-inbox2 {
+  min-height: 70px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+ 
+#history-inbox1 p,
+#history-inbox2 p {
+  background: var(--bg-msg);
+  border: 0.5px solid var(--border-accent);
+  border-radius: 3px;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--green-mid);
+  font-family: 'Share Tech Mono', monospace;
+  cursor: pointer;
+  width: fit-content;
+  max-width: 94%;
+  word-break: break-all;
+  line-height: 1.6;
+  transition: border-color 0.2s, color 0.2s;
+  position: relative;
+}
+ 
+#history-inbox1 p::after,
+#history-inbox2 p::after {
+  content: '[click to decode]';
+  display: block;
+  font-size: 9px;
+  color: var(--text-dim);
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+ 
+#history-inbox1 p:hover,
+#history-inbox2 p:hover {
+  border-color: var(--green-mid);
+  color: var(--green);
+}
+ 
+/* INPUT AREA */
+.input-container1,
+.input-container2 {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  padding: 12px 16px 16px;
+  border-top: 1px solid var(--border);
+}
+ 
+/* TEXTAREA */
+textarea {
+  flex: 1;
+  background: var(--bg-input);
+  border: 0.5px solid var(--border-accent);
+  border-radius: 3px;
+  color: var(--text-main);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  padding: 10px 12px;
+  resize: none;
+  height: 52px;
+  outline: none;
+  transition: border-color 0.2s;
+  caret-color: var(--green);
+}
+ 
+textarea::placeholder {
+  color: var(--text-dim);
+}
+ 
+textarea:focus {
+  border-color: var(--green-dim);
+}
+ 
+/* BUTTON */
+button {
+  background: transparent;
+  border: 0.5px solid var(--green-dim);
+  border-radius: 3px;
+  color: var(--green-mid);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  padding: 0 16px;
+  cursor: pointer;
+  height: 52px;
+  letter-spacing: 2px;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+ 
+button:hover {
+  background: rgba(0, 255, 136, 0.05);
+  border-color: var(--green);
+  color: var(--green);
+}
+ 
+button:active {
+  transform: scale(0.97);
+}
+ 
